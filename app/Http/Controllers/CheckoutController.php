@@ -29,6 +29,24 @@ extends Controller
 
         /*
         |--------------------------------------------------------------------------
+        | Customer details
+        |--------------------------------------------------------------------------
+        | The cart totals are recalculated from the database below; here we only
+        | validate the shipping/contact fields the customer typed in.
+        */
+
+        $request->validate([
+            'nombre'       => ['required', 'string', 'max:100'],
+            'apellidos'    => ['required', 'string', 'max:100'],
+            'email'        => ['required', 'email', 'max:255'],
+            'direccion'    => ['required', 'string', 'max:255'],
+            'ciudad'       => ['required', 'string', 'max:100'],
+            'codigo_postal'=> ['required', 'string', 'max:10'],
+            'envio'        => ['required', 'in:recogida,domicilio'],
+        ]);
+
+        /*
+        |--------------------------------------------------------------------------
         | Cart
         |--------------------------------------------------------------------------
         */

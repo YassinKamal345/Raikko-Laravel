@@ -64,7 +64,11 @@
                 </div>
             </div>
             
-            <button class="btn-add-cart" onclick="addToCart({{ $product->id }}, '{{ $product->name }}', {{ $product->price }})">Añadir al carrito</button>
+            <button class="btn-add-cart"
+                    data-id="{{ $product->id }}"
+                    data-name="{{ $product->name }}"
+                    data-price="{{ $product->price }}"
+                    onclick="addToCart(Number(this.dataset.id), this.dataset.name, Number(this.dataset.price))">Añadir al carrito</button>
         </div>
     </div>
 </div>
