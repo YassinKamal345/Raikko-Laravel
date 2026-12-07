@@ -47,11 +47,21 @@ class AdminController extends Controller
 
     public function store(Request $request)
     {
+        $data = $request->validate([
+            'name'        => ['required', 'string', 'max:255'],
+            'price'       => ['required', 'numeric', 'min:0', 'max:999999'],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'images'      => ['nullable', 'array', 'max:10'],
+            'images.*'    => ['image', 'mimes:jpeg,jpg,png,webp', 'max:4096'],
+            'sizes'       => ['nullable', 'array'],
+            'sizes.*'     => ['nullable', 'integer', 'min:0', 'max:100000'],
+        ]);
+
         $product = Product::create([
-            'name'        => $request->name,
-            'price'       => $request->price,
+            'name'        => $data['name'],
+            'price'       => $data['price'],
             'image'       => '',
-            'description' => $request->description,
+            'description' => $data['description'] ?? null,
         ]);
 
         /*
@@ -152,14 +162,24 @@ class AdminController extends Controller
         $product =
             Product::findOrFail($id);
 
+        $data = $request->validate([
+            'name'        => ['required', 'string', 'max:255'],
+            'price'       => ['required', 'numeric', 'min:0', 'max:999999'],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'images'      => ['nullable', 'array', 'max:10'],
+            'images.*'    => ['image', 'mimes:jpeg,jpg,png,webp', 'max:4096'],
+            'sizes'       => ['nullable', 'array'],
+            'sizes.*'     => ['nullable', 'integer', 'min:0', 'max:100000'],
+        ]);
+
         $product->name =
-            $request->name;
+            $data['name'];
 
         $product->price =
-            $request->price;
+            $data['price'];
 
         $product->description =
-            $request->description;
+            $data['description'] ?? null;
 
         /*
         |--------------------------------------------------------------------------

@@ -17,11 +17,12 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    // 'role' is intentionally NOT mass-assignable: it is set explicitly in code
+    // (first registered user = admin), so it can never arrive from a request.
     protected $fillable = [
         'name',
         'email',
         'password',
-        'role',
     ];
 
     /**
