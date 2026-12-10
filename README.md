@@ -112,10 +112,10 @@ I ran a security review of my own app as a learning exercise: **6 findings, none
 
 **Honest notes:** #5 was *not* an exploitable mass-assignment bug — `role` is set in code, never from the request; removing it from `$fillable` closes a latent risk, and the first-user-=-admin behaviour is an unchanged design choice. The #6 CSP keeps `script-src 'unsafe-inline'`, so #3's real fix is the `data-*` change, not the header.
 
-Full write-up (EN/ES), with how each finding was demonstrated and the before/after: **[portfolio writeup →](https://portfolio-sand-eight-20.vercel.app/writeups/raikko.html)**
+Full write-up (EN/ES), with how each finding was demonstrated and the before/after: **[portfolio writeup →](https://yassin-kamal.vercel.app/writeups/raikko.html)**
 
 > Tested only against a local Docker copy, on my own application — never a third-party system.
 
 ## 👤 Author
 
-**Yassin Kamal** — ASIX student · [Portfolio](https://portfolio-sand-eight-20.vercel.app) · [LinkedIn](https://www.linkedin.com/in/yassin-kamal-simo/)
+**Yassin Kamal** — ASIX student · [Portfolio](https://yassin-kamal.vercel.app) · [LinkedIn](https://www.linkedin.com/in/yassin-kamal-simo/)
